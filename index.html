@@ -174,7 +174,7 @@
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 20px; }
     .modal-backdrop.open { display: flex; }
-    .modal { width: min(470px, 100%); background: #202025; border: 1px solid #393940; border-radius: 12px; padding: 26px; box-shadow: 0 24px 80px #000; }
+    .modal { width: min(540px, 100%); max-height: 92vh; overflow-y: auto; background: #202025; border: 1px solid #393940; border-radius: 12px; padding: 26px; box-shadow: 0 24px 80px #000; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     .modal-head h2 { margin: 0; font-size: 21px; }
     .close-modal { background: none; border: 0; font-size: 25px; color: #aaa; cursor: pointer; }
@@ -182,6 +182,56 @@
     .modal .field select, .modal .field input { padding: 12px; background: #2b2b31; border-radius: 5px; }
     .modal .btn { width: 100%; }
     .notice { margin: 14px 0 0; min-height: 18px; color: #ff9aa1; font-size: 12px; }
+    .booking-progress { display: flex; gap: 8px; margin-bottom: 22px; }
+    .booking-progress span { flex: 1; text-align: center; color: #85858d; background: #2a2a30; border-radius: 5px; padding: 9px 5px; font-size: 11px; }
+    .booking-progress span.current { background: rgba(255,77,90,.16); color: #ff7b84; font-weight: 800; }
+    .booking-progress span.complete { color: #b7ebcc; background: rgba(72,190,130,.12); }
+    .booking-step { padding: 0; }
+    .booking-step[hidden] { display: none; }
+    .showtime-heading { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 11px; }
+    .showtime-heading strong { font-size: 14px; }
+    .showtime-heading span { color: var(--muted); font-size: 11px; }
+    .showtime-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .showtime { background: #2a2a30; border: 1px solid #404047; border-radius: 5px; padding: 11px 4px; cursor: pointer; font-size: 13px; }
+    .showtime:hover, .showtime.selected { border-color: var(--accent); color: #ff828b; }
+    .empty-showtimes { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12px; }
+    .booking-next { margin-top: 7px; }
+    .booking-modal .btn:disabled { background: #45454c; color: #9999a1; cursor: not-allowed; transform: none; }
+    .booking-summary-line { color: #d3d3d8; font-size: 12px; text-align: center; margin: 3px 0 18px; }
+    .screen-label { width: 76%; margin: 0 auto 24px; padding: 7px; text-align: center; color: #a7a7af; font-size: 10px; letter-spacing: .24em; border-top: 2px solid #777780; border-radius: 50% 50% 0 0; }
+    .seat-map { width: min(380px, 100%); margin: 0 auto; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+    .seat { min-height: 34px; padding: 2px; color: #c9c9cf; background: #33333a; border: 1px solid #55555e; border-radius: 5px 5px 3px 3px; cursor: pointer; font-size: 10px; }
+    .seat:hover { border-color: #ff838c; }
+    .seat.selected { background: var(--accent); border-color: var(--accent); color: white; }
+    .seat.occupied { color: #777780; background: #242429; border-color: #34343a; cursor: not-allowed; }
+    .seat-legend { display: flex; justify-content: center; gap: 18px; margin: 17px 0; color: #b7b7bf; font-size: 11px; }
+    .seat-legend span { display: flex; align-items: center; gap: 6px; }
+    .seat-legend i { width: 13px; height: 13px; display: inline-block; border: 1px solid #55555e; border-radius: 3px; background: #33333a; }
+    .seat-legend i.selected { border-color: var(--accent); background: var(--accent); }
+    .seat-legend i.occupied { border-color: #34343a; background: #242429; }
+    .seat-summary { min-height: 20px; text-align: center; color: #e1e1e5; font-size: 13px; }
+    .booking-actions { display: flex; gap: 10px; margin-top: 20px; }
+    .booking-actions .btn { flex: 1; padding-left: 10px; padding-right: 10px; }
+    .booking-summary-card { white-space: pre-line; background: #2a2a30; border: 1px solid #393940; border-radius: 7px; padding: 16px; color: #e6e6e9; font-size: 14px; line-height: 1.8; margin-bottom: 19px; }
+    .demo-note { color: #aaaab2; font-size: 11px; line-height: 1.6; margin: 10px 0; }
+    .booking-complete { text-align: center; }
+    .success-icon { width: 52px; height: 52px; display: grid; place-items: center; margin: 10px auto 14px; border-radius: 50%; background: rgba(72,190,130,.16); color: #6ddd9f; font-size: 28px; font-weight: 800; }
+    .booking-complete h3 { margin: 0 0 8px; font-size: 21px; }
+    .reservation-number { color: #ff9098; font-size: 13px; font-weight: 800; margin: 0 0 16px; }
+    .event-backdrop { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.78); }
+    .event-backdrop.open { display: flex; }
+    .event-popup { position: relative; width: min(460px, 100%); overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: #1c1c22; box-shadow: 0 24px 90px rgba(0,0,0,.6); }
+    .event-art { min-height: 270px; padding: 28px; display: flex; flex-direction: column; justify-content: end; position: relative; overflow: hidden; background: radial-gradient(circle at 75% 23%, rgba(255,111,120,.7), transparent 25%), linear-gradient(135deg, #712b39, #291e30 60%, #17171c); }
+    .event-art::before { content: ""; position: absolute; width: 220px; height: 220px; right: -25px; top: -65px; border: 1px solid rgba(255,255,255,.32); border-radius: 50%; box-shadow: 0 0 0 28px rgba(255,255,255,.05), 0 0 0 58px rgba(255,255,255,.04); }
+    .event-art > * { position: relative; z-index: 1; }
+    .event-tag { color: #ffd1a3; font-size: 11px; font-weight: 900; letter-spacing: .18em; }
+    .event-art h2 { max-width: 330px; margin: 15px 0 10px; font-size: 34px; line-height: 1.2; letter-spacing: -.06em; }
+    .event-art p { max-width: 320px; margin: 0; color: #e3dce2; font-size: 14px; line-height: 1.7; }
+    .event-close { position: absolute; z-index: 2; top: 13px; right: 15px; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; background: rgba(0,0,0,.24); font-size: 23px; cursor: pointer; }
+    .event-footer { padding: 16px 20px 19px; }
+    .event-cta { display: block; width: 100%; text-align: center; }
+    .event-dismiss { display: flex; align-items: center; justify-content: flex-end; gap: 7px; margin-top: 13px; color: #aaaab2; font-size: 12px; cursor: pointer; }
+    .event-dismiss input { accent-color: var(--accent); }
     @media (max-width: 850px) {
       .nav { gap: 16px; }
       .hero { min-height: 560px; background-position: 58% center; }
@@ -210,6 +260,12 @@
       .field { padding-right: 8px; }
       .field select, .field input { font-size: 13px; }
       .quick-book .btn { min-width: 0; padding: 13px; }
+      .booking-modal { padding: 20px; }
+      .showtime-list { grid-template-columns: repeat(3, 1fr); }
+      .seat-map { gap: 5px; }
+      .seat { min-height: 31px; font-size: 9px; }
+      .event-art { min-height: 230px; padding: 22px; }
+      .event-art h2 { font-size: 29px; }
       section { padding: 60px 0; }
       .section-heading h2 { font-size: 24px; }
       .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 13px; }
@@ -353,39 +409,180 @@
     <div class="wrap">
       <div class="footer-top"><span class="footer-logo">movie<span style="color:var(--accent)">on</span></span><div class="footer-links"><a href="#benefits">회사소개</a><a href="#benefits">이용약관</a><a href="#benefits">개인정보처리방침</a><a href="#theaters">고객센터</a></div></div>
       <div>무비온(주) · 대표이사 김무비 · 서울특별시 영화로 123 · 사업자등록번호 123-45-67890</div>
-      <div>본 페이지는 영화관 웹사이트 시안입니다. 실제 예매 및 결제 기능은 제공하지 않습니다.</div>
+      <div>예매 완료까지 체험할 수 있는 데모 페이지입니다. 실제 결제, 좌석 확보 및 서버 저장은 제공하지 않습니다.</div>
       <div>© 2026 MOVIEON. All rights reserved.</div>
     </div>
   </footer>
 
   <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <form class="modal" id="bookingForm">
+    <div class="modal booking-modal">
       <div class="modal-head"><h2 id="modalTitle">영화 예매</h2><button class="close-modal" type="button" aria-label="닫기">×</button></div>
-      <div class="field"><label for="modalMovie">영화</label><select id="modalMovie"><option>별빛 아래 우리</option><option>마지막 여름의 편지</option><option>딥 블루: 심해의 비밀</option><option>오늘도 맑음</option><option>고양이 탐정단</option></select></div>
-      <div class="field"><label for="modalDate">관람 날짜</label><input id="modalDate" type="date" value="2026-11-29"></div>
-      <div class="field"><label for="modalTheater">극장</label><select id="modalTheater"><option>서울 강남</option><option>서울 홍대</option><option>부산 센텀</option><option>대구 동성로</option></select></div>
-      <button class="btn btn-primary" type="submit">상영시간 확인하기</button>
-      <p class="notice" id="bookingNotice" aria-live="polite"></p>
-    </form>
+      <div class="booking-progress" aria-label="예매 단계">
+        <span data-progress="1" class="current">1 상영 선택</span><span data-progress="2">2 좌석 선택</span><span data-progress="3">3 예약 확인</span>
+      </div>
+      <section class="booking-step" data-step="1">
+        <div class="field"><label for="modalMovie">영화</label><select id="modalMovie"><option>별빛 아래 우리</option><option>마지막 여름의 편지</option><option>딥 블루: 심해의 비밀</option><option>오늘도 맑음</option><option>고양이 탐정단</option><option>북쪽의 바람</option><option>숲의 노래</option></select></div>
+        <div class="field"><label for="modalDate">관람 날짜</label><input id="modalDate" type="date"></div>
+        <div class="field"><label for="modalTheater">극장</label><select id="modalTheater"><option>서울 강남</option><option>서울 홍대</option><option>부산 센텀</option><option>대구 동성로</option></select></div>
+        <div class="showtime-heading"><strong>상영 시간</strong><span>시간을 하나 선택해 주세요</span></div>
+        <div class="showtime-list" id="showtimeList" aria-label="상영 시간 선택"></div>
+        <p class="notice" id="bookingNotice" aria-live="polite"></p>
+        <button class="btn btn-primary booking-next" id="toSeats" type="button" disabled>좌석 선택하기 →</button>
+      </section>
+      <section class="booking-step" data-step="2" hidden>
+        <div class="booking-summary-line" id="seatMovieSummary"></div>
+        <div class="screen-label">SCREEN</div>
+        <div class="seat-map" id="seatMap" aria-label="좌석 선택"></div>
+        <div class="seat-legend"><span><i></i> 선택 가능</span><span><i class="selected"></i> 선택함</span><span><i class="occupied"></i> 선택 불가</span></div>
+        <p class="seat-summary" id="seatSummary" aria-live="polite">좌석을 선택해 주세요. 최대 4석까지 선택할 수 있어요.</p>
+        <div class="booking-actions"><button class="btn btn-ghost" type="button" data-back="1">이전</button><button class="btn btn-primary" id="toDetails" type="button" disabled>예약 정보 확인 →</button></div>
+      </section>
+      <section class="booking-step" data-step="3" hidden>
+        <div class="booking-summary-card" id="confirmSummary"></div>
+        <div class="field"><label for="bookerName">예약자 이름</label><input id="bookerName" type="text" maxlength="30" autocomplete="name" placeholder="이름을 입력해 주세요"></div>
+        <p class="demo-note">데모 예매입니다. 결제되지 않으며 실제 좌석이 예약되지 않습니다.</p>
+        <p class="notice" id="confirmNotice" aria-live="polite"></p>
+        <div class="booking-actions"><button class="btn btn-ghost" type="button" data-back="2">좌석 다시 선택</button><button class="btn btn-primary" id="confirmBooking" type="button">예매 확정</button></div>
+      </section>
+      <section class="booking-step booking-complete" data-step="4" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h3>상영 예약이 완료됐어요!</h3>
+        <p class="demo-note">데모 예약 확인입니다. 실제 결제나 좌석 확보는 이루어지지 않았어요.</p>
+        <div class="booking-summary-card" id="completeSummary"></div>
+        <p class="reservation-number" id="reservationNumber"></p>
+        <button class="btn btn-primary booking-next" id="finishBooking" type="button">확인</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="event-backdrop" id="eventPopup" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+    <article class="event-popup">
+      <button class="event-close" id="closeEventPopup" type="button" aria-label="이벤트 팝업 닫기">×</button>
+      <div class="event-art">
+        <span class="event-tag">MOVIEON · SPECIAL EVENT</span>
+        <h2 id="eventTitle">영화가 시작되는<br>특별한 순간</h2>
+        <p>이번 주 무비온 추천작을 만나보세요.<br>마음에 드는 영화를 골라 예매를 시작해 보세요.</p>
+      </div>
+      <div class="event-footer">
+        <a class="btn btn-primary event-cta" id="eventCta" href="#movies">인기 영화 둘러보기 →</a>
+        <label class="event-dismiss"><input id="dismissEventToday" type="checkbox"> 오늘 하루 보지 않기</label>
+      </div>
+    </article>
   </div>
 
   <script>
     const modal = document.getElementById("bookingModal");
+    const eventPopup = document.getElementById("eventPopup");
+    const dismissEventToday = document.getElementById("dismissEventToday");
     const modalMovie = document.getElementById("modalMovie");
     const modalDate = document.getElementById("modalDate");
     const modalTheater = document.getElementById("modalTheater");
-    const notice = document.getElementById("bookingNotice");
+    const showtimeList = document.getElementById("showtimeList");
+    const showtimes = ["10:30", "13:10", "16:00", "18:40", "21:20"];
+    const occupiedSeats = new Set(["A3", "B4", "D5", "E2"]);
+    let selectedShowtime = "";
+    let selectedSeats = [];
+
+    function localDateString(date) {
+      const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    const today = localDateString(new Date());
+    ["quickDate", "modalDate"].forEach((id) => {
+      const input = document.getElementById(id);
+      input.min = today;
+      if (!input.value || input.value < today) input.value = today;
+    });
+
+    function bookingDetails() {
+      return {
+        movie: modalMovie.value,
+        date: modalDate.value,
+        theater: modalTheater.value,
+        time: selectedShowtime,
+        seats: [...selectedSeats].sort()
+      };
+    }
+
+    function dateLabel(date) {
+      return date ? date.replaceAll("-", ".") : "";
+    }
+
+    function showStep(step) {
+      document.querySelectorAll(".booking-step").forEach((section) => {
+        section.hidden = Number(section.dataset.step) !== step;
+      });
+      document.querySelectorAll(".booking-progress span").forEach((item) => {
+        item.classList.toggle("current", Number(item.dataset.progress) === step);
+        item.classList.toggle("complete", Number(item.dataset.progress) < step);
+      });
+      const content = modal.querySelector(`[data-step="${step}"]`);
+      if (content) content.scrollTop = 0;
+    }
+
+    function renderShowtimes() {
+      showtimeList.replaceChildren();
+      selectedShowtime = "";
+      document.getElementById("toSeats").disabled = true;
+      const availableShowtimes = showtimes.filter((time) => {
+        if (!modalDate.value) return false;
+        const startsAt = new Date(`${modalDate.value}T${time}:00`);
+        return modalDate.value !== today || startsAt > new Date();
+      });
+      if (!availableShowtimes.length) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "empty-showtimes";
+        emptyMessage.textContent = modalDate.value === today
+          ? "오늘 상영 시간이 모두 지났어요. 다른 날짜를 선택해 주세요."
+          : "관람 날짜를 선택해 주세요.";
+        showtimeList.append(emptyMessage);
+        return;
+      }
+      availableShowtimes.forEach((time) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "showtime";
+        button.textContent = time;
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => {
+          selectedShowtime = time;
+          showtimeList.querySelectorAll(".showtime").forEach((item) => {
+            item.classList.remove("selected");
+            item.setAttribute("aria-pressed", "false");
+          });
+          button.classList.add("selected");
+          button.setAttribute("aria-pressed", "true");
+          document.getElementById("toSeats").disabled = false;
+          document.getElementById("bookingNotice").textContent = "";
+        });
+        showtimeList.append(button);
+      });
+    }
 
     function openBooking(movie, date, theater) {
-      modalMovie.value = movie || document.getElementById("quickMovie").value;
-      modalDate.value = date || document.getElementById("quickDate").value;
-      modalTheater.value = theater || document.getElementById("quickTheater").value;
-      notice.textContent = "";
+      const quickDate = document.getElementById("quickDate").value;
+      const quickMovie = document.getElementById("quickMovie").value;
+      const quickTheater = document.getElementById("quickTheater").value;
+      modalMovie.value = [...modalMovie.options].some((option) => option.value === movie) ? movie : quickMovie;
+      modalDate.value = date && date >= today ? date : (quickDate >= today ? quickDate : today);
+      modalTheater.value = [...modalTheater.options].some((option) => option.value === theater) ? theater : quickTheater;
+      selectedSeats = [];
+      document.getElementById("bookerName").value = "";
+      document.getElementById("bookingNotice").textContent = "";
+      document.getElementById("confirmNotice").textContent = "";
+      renderShowtimes();
+      showStep(1);
       modal.classList.add("open");
-      modalDate.focus();
+      modalMovie.focus();
     }
+
     document.querySelectorAll(".booking-trigger").forEach((button) => {
-      button.addEventListener("click", () => openBooking());
+      button.addEventListener("click", (event) => {
+        if (button.tagName === "A") event.preventDefault();
+        const cardTitle = button.closest(".movie-card")?.querySelector(".movie-info h3")?.textContent;
+        openBooking(cardTitle);
+      });
     });
     document.querySelector(".close-modal").addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", (event) => {
@@ -402,15 +599,95 @@
         document.getElementById("quickTheater").value
       );
     });
-    document.getElementById("bookingForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!modalDate.value) {
-        notice.textContent = "관람 날짜를 선택해 주세요.";
-        modalDate.focus();
+
+    [modalMovie, modalDate, modalTheater].forEach((input) => {
+      input.addEventListener("change", renderShowtimes);
+    });
+
+    document.getElementById("toSeats").addEventListener("click", () => {
+      if (!modalDate.value || modalDate.value < today || !selectedShowtime) {
+        document.getElementById("bookingNotice").textContent = "오늘 이후 날짜와 상영 시간을 선택해 주세요.";
         return;
       }
-      notice.textContent = `${modalTheater.value} · ${modalDate.value} 상영시간표를 확인할 수 있어요. 실제 예매는 제공되지 않습니다.`;
+      selectedSeats = [];
+      document.getElementById("seatMovieSummary").textContent =
+        `${modalMovie.value} · ${modalTheater.value} · ${dateLabel(modalDate.value)} ${selectedShowtime}`;
+      const seatMap = document.getElementById("seatMap");
+      seatMap.replaceChildren();
+      ["A", "B", "C", "D", "E"].forEach((row) => {
+        for (let number = 1; number <= 8; number += 1) {
+          const seatName = `${row}${number}`;
+          const seat = document.createElement("button");
+          seat.type = "button";
+          seat.className = "seat";
+          seat.textContent = seatName;
+          seat.setAttribute("aria-label", `${seatName} 좌석`);
+          seat.setAttribute("aria-pressed", "false");
+          if (occupiedSeats.has(seatName)) {
+            seat.classList.add("occupied");
+            seat.disabled = true;
+            seat.setAttribute("aria-label", `${seatName} 좌석, 선택 불가`);
+          } else {
+            seat.addEventListener("click", () => {
+              if (selectedSeats.includes(seatName)) {
+                selectedSeats = selectedSeats.filter((item) => item !== seatName);
+                seat.classList.remove("selected");
+                seat.setAttribute("aria-pressed", "false");
+              } else if (selectedSeats.length < 4) {
+                selectedSeats.push(seatName);
+                seat.classList.add("selected");
+                seat.setAttribute("aria-pressed", "true");
+              }
+              updateSeatSummary();
+            });
+          }
+          seatMap.append(seat);
+        }
+      });
+      updateSeatSummary();
+      showStep(2);
     });
+
+    function updateSeatSummary() {
+      const summary = document.getElementById("seatSummary");
+      const next = document.getElementById("toDetails");
+      if (selectedSeats.length) {
+        const sortedSeats = [...selectedSeats].sort();
+        summary.textContent = `선택 좌석: ${sortedSeats.join(", ")} · ${sortedSeats.length}명`;
+      } else {
+        summary.textContent = "좌석을 선택해 주세요. 최대 4석까지 선택할 수 있어요.";
+      }
+      next.disabled = selectedSeats.length === 0;
+    }
+
+    document.getElementById("toDetails").addEventListener("click", () => {
+      const booking = bookingDetails();
+      document.getElementById("confirmSummary").textContent =
+        `${booking.movie} · ${booking.theater}\n${dateLabel(booking.date)} ${booking.time}\n좌석 ${booking.seats.join(", ")} · ${booking.seats.length}명`;
+      showStep(3);
+      document.getElementById("bookerName").focus();
+    });
+
+    document.querySelectorAll("[data-back]").forEach((button) => {
+      button.addEventListener("click", () => showStep(Number(button.dataset.back)));
+    });
+
+    document.getElementById("confirmBooking").addEventListener("click", () => {
+      const name = document.getElementById("bookerName").value.trim();
+      if (!name) {
+        document.getElementById("confirmNotice").textContent = "예약자 이름을 입력해 주세요.";
+        document.getElementById("bookerName").focus();
+        return;
+      }
+      const booking = bookingDetails();
+      const code = `MO-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+      document.getElementById("completeSummary").textContent =
+        `${name}님 · ${booking.movie}\n${booking.theater} · ${dateLabel(booking.date)} ${booking.time}\n좌석 ${booking.seats.join(", ")}`;
+      document.getElementById("reservationNumber").textContent = `데모 예약번호: ${code}`;
+      showStep(4);
+    });
+
+    document.getElementById("finishBooking").addEventListener("click", () => modal.classList.remove("open"));
     document.querySelectorAll(".tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         document.querySelectorAll(".tab").forEach((item) => {
@@ -424,6 +701,26 @@
         });
       });
     });
+
+    function closeEventPopup() {
+      if (dismissEventToday.checked) {
+        localStorage.setItem("movieon-event-dismissed-date", today);
+      }
+      eventPopup.classList.remove("open");
+    }
+
+    document.getElementById("closeEventPopup").addEventListener("click", closeEventPopup);
+    document.getElementById("eventCta").addEventListener("click", closeEventPopup);
+    eventPopup.addEventListener("click", (event) => {
+      if (event.target === eventPopup) closeEventPopup();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && eventPopup.classList.contains("open")) closeEventPopup();
+    });
+
+    if (localStorage.getItem("movieon-event-dismissed-date") !== today) {
+      window.setTimeout(() => eventPopup.classList.add("open"), 350);
+    }
     document.getElementById("loginLink").addEventListener("click", (event) => {
       event.preventDefault();
       openBooking();
