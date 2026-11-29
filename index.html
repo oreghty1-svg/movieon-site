@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111114">
+  <title>무비온 | 영화의 모든 순간</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111114;
+      --panel: #1a1a1f;
+      --muted: #a4a4ad;
+      --line: #303037;
+      --accent: #ff4d5a;
+      --white: #f7f7f8;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
+      letter-spacing: -.025em;
+    }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      width: 100%;
+    }
+    .topbar-inner { display: flex; align-items: center; gap: 48px; }
+    .logo { font-size: 25px; font-weight: 900; letter-spacing: -.08em; }
+    .logo span { color: var(--accent); }
+    .nav { display: flex; gap: 31px; font-size: 14px; color: #e0e0e4; }
+    .nav a:hover, .top-actions a:hover { color: var(--accent); }
+    .top-actions { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: 13px; }
+    .top-actions .small-book { background: var(--accent); padding: 11px 17px; border-radius: 6px; font-weight: 700; }
+
+    .hero {
+      position: relative;
+      min-height: 610px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, #101014 0%, rgba(16,16,20,.96) 31%, rgba(16,16,20,.45) 65%, rgba(16,16,20,.13) 100%),
+        linear-gradient(0deg, #111114 0%, transparent 35%),
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=2000&q=85") center 43%/cover;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      right: 12%;
+      top: 105px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(255,255,255,.025), 0 0 0 110px rgba(255,255,255,.02);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; padding-top: 44px; max-width: 570px; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+    .hero h1 { margin: 17px 0 13px; font-size: clamp(42px, 6vw, 72px); line-height: 1.08; letter-spacing: -.07em; }
+    .hero p { color: #c6c6cc; margin: 0; font-size: 16px; line-height: 1.8; }
+    .hero-meta { margin-top: 24px; color: #b4b4bc; font-size: 13px; }
+    .hero-meta b { color: #fff; margin-right: 14px; }
+    .hero-buttons { display: flex; gap: 12px; margin-top: 31px; }
+    .btn { border: 0; cursor: pointer; border-radius: 6px; padding: 14px 22px; font-weight: 800; transition: .2s; }
+    .btn-primary { background: var(--accent); }
+    .btn-primary:hover { background: #ff6974; transform: translateY(-2px); }
+    .btn-ghost { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
+    .btn-ghost:hover { background: rgba(255,255,255,.2); }
+
+    .quick-book {
+      position: relative;
+      z-index: 2;
+      margin-top: -48px;
+      background: #202025;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 10px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr auto;
+      gap: 18px;
+      align-items: end;
+      box-shadow: 0 18px 45px rgba(0,0,0,.24);
+    }
+    .field label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 9px; }
+    .field select, .field input {
+      width: 100%; color: #f6f6f7; border: 0; outline: 0;
+      background: transparent; font-size: 15px; font-weight: 700;
+    }
+    .field select option { background: #202025; }
+    .field { border-right: 1px solid var(--line); padding-right: 17px; }
+    .quick-book .btn { min-width: 125px; }
+
+    section { padding: 82px 0; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 27px; }
+    .section-heading h2 { margin: 0; font-size: 28px; letter-spacing: -.055em; }
+    .section-heading p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .more { color: #b7b7bf; font-size: 13px; }
+    .movie-tabs { display: flex; gap: 8px; margin-bottom: 26px; }
+    .tab {
+      border: 1px solid var(--line); background: transparent; color: #aaaab2;
+      padding: 9px 16px; border-radius: 30px; cursor: pointer; font-size: 13px;
+    }
+    .tab.active { background: var(--white); color: #16161a; border-color: var(--white); font-weight: 800; }
+    .movie-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+    .movie-card { min-width: 0; }
+    .poster {
+      aspect-ratio: 2 / 2.85;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      background: #27272c;
+      box-shadow: 0 10px 24px rgba(0,0,0,.28);
+      transition: transform .25s;
+    }
+    .movie-card:hover .poster { transform: translateY(-6px); }
+    .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rank { position: absolute; left: 13px; top: 10px; font-size: 25px; font-weight: 900; text-shadow: 0 2px 6px #000; }
+    .rating { position: absolute; right: 10px; top: 10px; background: rgba(0,0,0,.65); border-radius: 4px; padding: 4px 6px; font-size: 11px; }
+    .poster-book {
+      position: absolute; inset: auto 10px 10px;
+      border: 0; background: var(--accent); border-radius: 5px;
+      padding: 11px; font-weight: 800; cursor: pointer; opacity: 0; transform: translateY(8px); transition: .2s;
+    }
+    .movie-card:hover .poster-book, .poster-book:focus { opacity: 1; transform: translateY(0); }
+    .movie-info h3 { margin: 14px 0 7px; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .movie-info p { margin: 0; color: var(--muted); font-size: 12px; }
+    .movie-info p strong { color: #e6c46a; font-size: 14px; margin-right: 4px; }
+
+    .banner {
+      padding: 0;
+      background: #19191e;
+      border-top: 1px solid #25252b;
+      border-bottom: 1px solid #25252b;
+    }
+    .banner-inner { display: flex; justify-content: space-between; align-items: center; min-height: 230px; }
+    .banner-copy .eyebrow { color: #e1bd6c; }
+    .banner-copy h2 { font-size: 30px; margin: 12px 0 8px; letter-spacing: -.06em; }
+    .banner-copy p { margin: 0; color: #aaaab2; font-size: 14px; }
+    .benefit-mark { width: 156px; height: 156px; border-radius: 50%; display: grid; place-items: center; text-align: center; border: 1px solid #666054; color: #ebd193; font-size: 14px; line-height: 1.6; transform: rotate(-10deg); }
+    .benefit-mark b { display: block; font-size: 23px; }
+
+    .theater-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
+    .theater {
+      background: var(--panel); min-height: 190px; border-radius: 9px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; border: 1px solid #29292f;
+    }
+    .theater:first-child { background: linear-gradient(135deg, #3e252a, #211d22 65%); }
+    .theater .tag { color: #ff8e97; font-size: 11px; font-weight: 800; }
+    .theater h3 { font-size: 20px; margin: 10px 0 6px; }
+    .theater p { font-size: 13px; line-height: 1.6; color: #b8b8c0; margin: 0; }
+    .theater a { font-size: 12px; color: #dedee2; }
+
+    footer { border-top: 1px solid #2a2a30; padding: 30px 0 38px; color: #85858d; font-size: 11px; line-height: 1.9; }
+    .footer-top { display: flex; justify-content: space-between; margin-bottom: 13px; color: #c5c5ca; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-logo { font-size: 18px; color: #e9e9eb; font-weight: 900; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(470px, 100%); background: #202025; border: 1px solid #393940; border-radius: 12px; padding: 26px; box-shadow: 0 24px 80px #000; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .modal-head h2 { margin: 0; font-size: 21px; }
+    .close-modal { background: none; border: 0; font-size: 25px; color: #aaa; cursor: pointer; }
+    .modal .field { border: 0; padding: 0; margin-bottom: 19px; }
+    .modal .field select, .modal .field input { padding: 12px; background: #2b2b31; border-radius: 5px; }
+    .modal .btn { width: 100%; }
+    .notice { margin: 14px 0 0; min-height: 18px; color: #ff9aa1; font-size: 12px; }
+    @media (max-width: 850px) {
+      .nav { gap: 16px; }
+      .hero { min-height: 560px; background-position: 58% center; }
+      .quick-book { grid-template-columns: 1fr 1fr; }
+      .field:nth-child(2) { border-right: 0; }
+      .quick-book .btn { width: 100%; }
+      .movie-grid { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
+      .movie-card:nth-child(n+4) { display: none; }
+      .theater-grid { grid-template-columns: 1fr 1fr; }
+      .theater:first-child { grid-column: span 2; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px, 1180px); }
+      .topbar { height: 66px; }
+      .topbar-inner { gap: 0; }
+      .logo { font-size: 22px; }
+      .nav { display: none; }
+      .top-actions { gap: 12px; font-size: 12px; }
+      .top-actions .small-book { padding: 9px 12px; }
+      .hero { min-height: 560px; align-items: end; padding-bottom: 86px; background-position: 60% center; }
+      .hero::after { width: 260px; height: 260px; right: -40px; top: 110px; }
+      .hero-content { padding-top: 0; }
+      .hero h1 { font-size: 45px; }
+      .hero p { font-size: 14px; }
+      .quick-book { margin-top: -52px; padding: 18px; gap: 16px 12px; }
+      .field { padding-right: 8px; }
+      .field select, .field input { font-size: 13px; }
+      .quick-book .btn { min-width: 0; padding: 13px; }
+      section { padding: 60px 0; }
+      .section-heading h2 { font-size: 24px; }
+      .movie-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 13px; }
+      .movie-card:nth-child(3) { display: none; }
+      .poster-book { opacity: 1; transform: none; padding: 9px; }
+      .banner-inner { min-height: 205px; }
+      .banner-copy h2 { font-size: 24px; }
+      .banner-copy p { max-width: 235px; line-height: 1.6; }
+      .benefit-mark { width: 100px; height: 100px; font-size: 11px; flex: 0 0 auto; margin-left: 10px; }
+      .benefit-mark b { font-size: 18px; }
+      .theater-grid { grid-template-columns: 1fr; }
+      .theater:first-child { grid-column: auto; }
+      .theater { min-height: 160px; }
+      .footer-top { display: block; }
+      .footer-links { margin: 12px 0; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="#" aria-label="무비온 홈">movie<span>on</span></a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#movies">영화</a><a href="#theaters">극장</a><a href="#benefits">이벤트</a><a href="#benefits">멤버십</a>
+      </nav>
+      <div class="top-actions">
+        <a href="#" id="loginLink">로그인</a>
+        <a href="#" class="small-book booking-trigger">빠른 예매</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="이번 주 추천 영화">
+      <div class="wrap">
+        <div class="hero-content">
+          <div class="eyebrow">MOVIEON PICK · 이번 주 추천</div>
+          <h1>스크린 너머,<br>새로운 세계로</h1>
+          <p>불이 꺼지는 순간 시작되는 가장 특별한 이야기.<br>이번 주, 무비온에서 만나보세요.</p>
+          <div class="hero-meta"><b>무비온 특별전</b> 2026. 11. 29 개봉</div>
+          <div class="hero-buttons">
+            <button class="btn btn-primary booking-trigger">지금 예매하기 <span aria-hidden="true">→</span></button>
+            <a class="btn btn-ghost" href="#movies">상영작 둘러보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <form class="quick-book" id="quickBook">
+        <div class="field">
+          <label for="quickMovie">영화</label>
+          <select id="quickMovie" aria-label="영화 선택">
+            <option>별빛 아래 우리</option><option>마지막 여름의 편지</option><option>딥 블루: 심해의 비밀</option><option>오늘도 맑음</option><option>고양이 탐정단</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="quickDate">관람 날짜</label>
+          <input id="quickDate" type="date" value="2026-11-29">
+        </div>
+        <div class="field">
+          <label for="quickTheater">극장</label>
+          <select id="quickTheater" aria-label="극장 선택">
+            <option>서울 강남</option><option>서울 홍대</option><option>부산 센텀</option><option>대구 동성로</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">예매하기 <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+
+    <section id="movies">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><h2>지금 가장 많이 보는 영화</h2><p>무비온에서 만나는 이번 주 인기작</p></div>
+          <a class="more" href="#movies">전체보기 ↗</a>
+        </div>
+        <div class="movie-tabs" role="tablist" aria-label="영화 정렬">
+          <button class="tab active" data-sort="rank" role="tab" aria-selected="true">박스오피스</button>
+          <button class="tab" data-sort="coming" role="tab" aria-selected="false">상영예정</button>
+        </div>
+        <div class="movie-grid" id="movieGrid">
+          <article class="movie-card" data-kind="rank">
+            <div class="poster"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=700&q=80" alt="별빛 아래 우리 포스터"><span class="rank">1</span><span class="rating">12</span><button class="poster-book booking-trigger">예매하기</button></div>
+            <div class="movie-info"><h3>별빛 아래 우리</h3><p><strong>98%</strong> 예매율 32.4%</p></div>
+          </article>
+          <article class="movie-card" data-kind="rank">
+            <div class="poster"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=80" alt="마지막 여름의 편지 포스터"><span class="rank">2</span><span class="rating">전체</span><button class="poster-book booking-trigger">예매하기</button></div>
+            <div class="movie-info"><h3>마지막 여름의 편지</h3><p><strong>96%</strong> 예매율 21.8%</p></div>
+          </article>
+          <article class="movie-card" data-kind="rank">
+            <div class="poster"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=80" alt="딥 블루 심해의 비밀 포스터"><span class="rank">3</span><span class="rating">12</span><button class="poster-book booking-trigger">예매하기</button></div>
+            <div class="movie-info"><h3>딥 블루: 심해의 비밀</h3><p><strong>94%</strong> 예매율 18.1%</p></div>
+          </article>
+          <article class="movie-card" data-kind="rank">
+            <div class="poster"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80" alt="오늘도 맑음 포스터"><span class="rank">4</span><span class="rating">12</span><button class="poster-book booking-trigger">예매하기</button></div>
+            <div class="movie-info"><h3>오늘도 맑음</h3><p><strong>91%</strong> 예매율 14.7%</p></div>
+          </article>
+          <article class="movie-card" data-kind="rank">
+            <div class="poster"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=700&q=80" alt="고양이 탐정단 포스터"><span class="rank">5</span><span class="rating">전체</span><button class="poster-book booking-trigger">예매하기</button></div>
+            <div class="movie-info"><h3>고양이 탐정단</h3><p><strong>89%</strong> 예매율 9.3%</p></div>
+          </article>
+          <article class="movie-card" data-kind="coming" hidden>
+            <div class="poster"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=700&q=80" alt="북쪽의 바람 포스터"><span class="rank">D-3</span><span class="rating">12</span><button class="poster-book booking-trigger">예매하기</button></div>
+            <div class="movie-info"><h3>북쪽의 바람</h3><p><strong>NEW</strong> 12월 2일 개봉</p></div>
+          </article>
+          <article class="movie-card" data-kind="coming" hidden>
+            <div class="poster"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=700&q=80" alt="숲의 노래 포스터"><span class="rank">D-7</span><span class="rating">전체</span><button class="poster-book booking-trigger">예매하기</button></div>
+            <div class="movie-info"><h3>숲의 노래</h3><p><strong>NEW</strong> 12월 6일 개봉</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="banner" id="benefits">
+      <div class="wrap banner-inner">
+        <div class="banner-copy">
+          <div class="eyebrow">MOVIEON MEMBERSHIP</div>
+          <h2>영화를 더 즐겁게, 무비온 멤버십</h2>
+          <p>매달 쌓이는 포인트와 회원 전용 혜택을 만나보세요.</p>
+        </div>
+        <div class="benefit-mark"><div>MEMBER'S<br><b>DAY</b>매주 수요일</div></div>
+      </div>
+    </section>
+
+    <section id="theaters">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><h2>가까운 무비온 극장</h2><p>취향에 맞는 특별한 상영관을 찾아보세요</p></div>
+          <a class="more" href="#theaters">극장찾기 ↗</a>
+        </div>
+        <div class="theater-grid">
+          <article class="theater"><div><span class="tag">PREMIUM · 서울</span><h3>무비온 강남</h3><p>도심 속 프리미엄 사운드와<br>편안한 리클라이너 좌석</p></div><a href="#quickBook">상영시간표 보기 →</a></article>
+          <article class="theater"><div><span class="tag">IMAX · 서울</span><h3>무비온 홍대</h3><p>압도적인 대형 스크린으로<br>더 생생하게 즐기는 영화</p></div><a href="#quickBook">상영시간표 보기 →</a></article>
+          <article class="theater"><div><span class="tag">4DX · 부산</span><h3>무비온 센텀</h3><p>오감으로 경험하는<br>새로운 시네마</p></div><a href="#quickBook">상영시간표 보기 →</a></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top"><span class="footer-logo">movie<span style="color:var(--accent)">on</span></span><div class="footer-links"><a href="#benefits">회사소개</a><a href="#benefits">이용약관</a><a href="#benefits">개인정보처리방침</a><a href="#theaters">고객센터</a></div></div>
+      <div>무비온(주) · 대표이사 김무비 · 서울특별시 영화로 123 · 사업자등록번호 123-45-67890</div>
+      <div>본 페이지는 영화관 웹사이트 시안입니다. 실제 예매 및 결제 기능은 제공하지 않습니다.</div>
+      <div>© 2026 MOVIEON. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="bookingForm">
+      <div class="modal-head"><h2 id="modalTitle">영화 예매</h2><button class="close-modal" type="button" aria-label="닫기">×</button></div>
+      <div class="field"><label for="modalMovie">영화</label><select id="modalMovie"><option>별빛 아래 우리</option><option>마지막 여름의 편지</option><option>딥 블루: 심해의 비밀</option><option>오늘도 맑음</option><option>고양이 탐정단</option></select></div>
+      <div class="field"><label for="modalDate">관람 날짜</label><input id="modalDate" type="date" value="2026-11-29"></div>
+      <div class="field"><label for="modalTheater">극장</label><select id="modalTheater"><option>서울 강남</option><option>서울 홍대</option><option>부산 센텀</option><option>대구 동성로</option></select></div>
+      <button class="btn btn-primary" type="submit">상영시간 확인하기</button>
+      <p class="notice" id="bookingNotice" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <script>
+    const modal = document.getElementById("bookingModal");
+    const modalMovie = document.getElementById("modalMovie");
+    const modalDate = document.getElementById("modalDate");
+    const modalTheater = document.getElementById("modalTheater");
+    const notice = document.getElementById("bookingNotice");
+
+    function openBooking(movie, date, theater) {
+      modalMovie.value = movie || document.getElementById("quickMovie").value;
+      modalDate.value = date || document.getElementById("quickDate").value;
+      modalTheater.value = theater || document.getElementById("quickTheater").value;
+      notice.textContent = "";
+      modal.classList.add("open");
+      modalDate.focus();
+    }
+    document.querySelectorAll(".booking-trigger").forEach((button) => {
+      button.addEventListener("click", () => openBooking());
+    });
+    document.querySelector(".close-modal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.classList.remove("open");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") modal.classList.remove("open");
+    });
+    document.getElementById("quickBook").addEventListener("submit", (event) => {
+      event.preventDefault();
+      openBooking(
+        document.getElementById("quickMovie").value,
+        document.getElementById("quickDate").value,
+        document.getElementById("quickTheater").value
+      );
+    });
+    document.getElementById("bookingForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!modalDate.value) {
+        notice.textContent = "관람 날짜를 선택해 주세요.";
+        modalDate.focus();
+        return;
+      }
+      notice.textContent = `${modalTheater.value} · ${modalDate.value} 상영시간표를 확인할 수 있어요. 실제 예매는 제공되지 않습니다.`;
+    });
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((item) => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".movie-card").forEach((card) => {
+          card.hidden = card.dataset.kind !== tab.dataset.sort;
+        });
+      });
+    });
+    document.getElementById("loginLink").addEventListener("click", (event) => {
+      event.preventDefault();
+      openBooking();
+    });
+  </script>
+</body>
+</html>
